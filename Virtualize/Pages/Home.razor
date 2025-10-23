@@ -1,0 +1,484 @@
+﻿@page "/"
+
+<PageTitle>Home</PageTitle>
+
+<style>
+    body{
+        overflow: hidden;
+    }
+
+    .ns-container {
+        display: flex;
+        flex-flow: column;
+        width: 100%;
+    }
+
+    .ns-row {
+        display: flex;
+        flex-flow: row;
+        min-height: 0;
+    }
+
+    .ns-flex-center {
+        justify-content: center;
+    }
+
+    .ns-flex-right {
+        justify-content: right;
+    }
+
+    .ns-flex-end {
+        justify-content: end;
+    }
+
+    .ns-gap-5 {
+        gap: 5px;
+    }
+
+    .ns-gap-10 {
+        gap: 10px;
+    }
+
+    .ns-gap-20 {
+        gap: 20px;
+    }
+
+    .ns-padding-0 {
+        padding: 0;
+    }
+
+    .ns-padding-5 {
+        padding: 5px;
+    }
+
+    .ns-padding-10 {
+        padding: 10px;
+    }
+
+    .ns-margin-0 {
+        margin: 0;
+    }
+
+    .ns-align-center {
+        align-items: center;
+    }
+
+    .ns-font-bold {
+        font-weight: bold;
+    }
+
+    .ns-ul-none {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .ns-text-left {
+        text-align: left;
+    }
+
+    .ns-text-center {
+        text-align: center;
+    }
+
+    .ns-text-right {
+        text-align: right;
+    }
+
+    .ns-h-100 {
+        height: 100%;
+    }
+
+    .ns-w-100 {
+        width: 100%;
+    }
+
+    .ns-justify-between {
+        justify-content: space-between;
+    }
+
+    .ns-justify-center {
+        justify-content: center;
+    }
+
+    .ns-justify-end {
+        justify-content: end;
+    }
+
+    .ns-d-none {
+        display: none;
+    }
+
+    .ns-container-product {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        height: 900px;
+    }
+
+    .ns-container-product {
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-gutter: stable;
+        overflow-anchor: none;
+    }
+    /*#region PRODUCT CARD*/
+    .ns-product-card {
+        display: flex;
+        flex-flow: column;
+        flex: 0 0 290px;
+        gap: 10px;
+        padding: 10px;
+        border: var(--BordeCajaTextoPrincipal);
+        border-radius: .25rem;
+        min-height: 0;
+        height: 469.5px;
+        min-width: 0;
+    }
+
+    .ns-container-product > .ns-product-card.ns-no-left-gap {
+        margin-left: -10px;
+    }
+
+    .ns-product-header {
+        display: flex;
+        flex-flow: column;
+        border-bottom: 1px solid #dbdbdb;
+        flex: 0 0 105.5px;
+        padding-bottom: 5px;
+        gap: 5px;
+    }
+
+    .ns-product-thumbnail {
+        display: flex;
+        flex-flow: column;
+        gap: 5px;
+    }
+
+    .ns-product-status {
+        display: flex;
+        flex-flow: row;
+        gap: 5px;
+        flex: 1 1 auto;
+        justify-content: end;
+    }
+
+        .ns-product-status .ns-btn {
+            align-self: flex-start;
+        }
+
+    .ns-product-body {
+        display: flex;
+        flex-flow: column;
+        border-bottom: 1px solid #dbdbdb;
+        gap: 5px;
+        flex: 1 1 auto;
+        padding-bottom: 5px;
+    }
+
+    .ns-product-footer {
+        display: flex;
+        flex-flow: column;
+        gap: 10px;
+        flex: 0 0 155px;
+    }
+
+    .ns-product-purchase {
+        display: flex;
+        flex-flow: row;
+        flex: 0 0 37px;
+        width: 100%;
+    }
+
+    .ns-product-pricing {
+        display: flex;
+        flex-flow: row;
+        gap: 10px;
+        flex: 1 1 auto;
+    }
+
+    .ns-product-total {
+        display: flex;
+        flex-flow: column;
+        flex: 1;
+    }
+
+    .ns-product-total {
+        font-size: 20px;
+    }
+
+        .ns-product-total .ns-total,
+        .ns-product-price-breakdown {
+            font-size: 12px;
+            color: #5D6E82;
+            font-weight: 600;
+        }
+
+    .ns-product-price-breakdown {
+        display: flex;
+        flex-flow: column;
+        gap: 2px;
+        flex: 1;
+    }
+
+    .ns-product-actions {
+        display: flex;
+        flex-flow: row;
+        flex: 0 0 35px;
+    }
+
+    .ns-product-purchase .ns-btn-buy {
+        width: 100%;
+        height: 100%;
+        justify-content: center;
+        padding: unset;
+    }
+
+    .ns-product-body .btn-group {
+        align-items: start;
+    }
+
+    .ns-container-product .ns-product-body .ns-property {
+        -webkit-line-clamp: 5;
+        line-clamp: 5;
+    }
+
+    .ns-container-product.ns-breakdown .ns-product-body .ns-property {
+        -webkit-line-clamp: 4;
+        line-clamp: 4;
+    }
+    /*#endregion*/
+
+.ns-product-thumbnail .ns-image {
+    width: auto;
+    height: 70px;
+    cursor: pointer;
+    max-width: 183px;   
+    -webkit-transition: all 1.9s ease;
+    -moz-transition: all 1.9s ease;
+    -o-transition: all 1.9s ease;
+    -ms-transition: all 1.9s ease;
+}
+
+.ns-product-thumbnail .ns-image:hover {
+    -webkit-transform: scale(1.9); 
+    -moz-transform: scale(1.9);
+    -ms-transform: scale(1.9);
+    -o-transform: scale(1.9);
+    transform: scale(1.9);
+}
+
+.ns-no-left-gap {
+    margin-left: -10px;
+}
+
+</style>
+
+<div class="ns-container ns-h-100">
+    <div class="ns-row ns-h-100">
+        <div class="ns-container-product">
+            <Virtualize @ref="@ReferenciaVirtualize" ItemSize="469.5f" ItemsProvider="OnCargarArticulosAsync" Context="registro" OverscanCount="5">
+                <ItemContent>
+                    <div class="@(registro.Index != 0 ? "ns-product-card" : $"ns-product-card ns-no-left-gap")">
+                        <div class="ns-product-header">
+                            <div class="ns-row">
+                                <div class="ns-product-thumbnail">
+                                    <img src="/Imagenes/sinimagen.png" class="ns-image" alt="@($"{registro.Articulo.REF} {registro.Articulo.BRAND}")" loading="lazy" />
+                                </div>
+                                <div class="ns-product-status">
+                                </div>
+                            </div>
+                            <div class="ns-row ns-gap-10 ns-justify-between">
+                                <div class="ns-row ns-gap-5">
+                                    @registro.Articulo.BRAND
+                                    <div class="ns-row ns-rating ns-justify-center">
+                                        <div class="ns-stars">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="ns-row">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ns-product-body">
+                            @if (!string.IsNullOrWhiteSpace(registro.Articulo.EAN))
+                            {
+                                <div class="ns-row ns-align-center ns-gap-5">
+                                    <label class="ns-font-bold">Text:</label>
+
+                                    <div class="ns-text-truncate" title="@registro.Articulo.EAN">
+                                        @registro.Articulo.EAN
+                                    </div>
+                                </div>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(registro.Articulo.REF))
+                            {
+                                <div class="ns-row ns-align-center ns-gap-5">
+                                    <label class="ns-font-bold">Text2:</label>
+
+                                    <div class="ns-text-truncate" title="@registro.Articulo.REF">
+                                        @registro.Articulo.REF
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        <div class="ns-product-footer">
+                            <div class="ns-product-pricing">
+                                <div class="ns-product-total">
+                                    <div class="ns-total">
+                                        Price:
+                                    </div>
+                                    <div class="ns-font-bold">
+                                        @if (registro.Articulo.PRICE == 0)
+                                        {
+                                            @("-")
+                                        }
+                                        else
+                                        {
+                                            @($"{registro.Articulo.PRICE.ToString("n2")} $")
+                                        }
+                                    </div>
+                                </div>
+                                <div class="ns-product-price-breakdown">
+
+                                    <div class="ns-row">
+                                        PVP:
+                                        @if (registro.Articulo.PVP == 0)
+                                        {
+                                            @("-")
+                                        }
+                                        else
+                                        {
+                                            @($"{registro.Articulo.PVP.ToString("n2")} $")
+                                        }
+                                    </div>
+                                    <div class="ns-row">
+                                        DTO:
+                                        @if (registro.Articulo.DTO == 0 && registro.Articulo.PRICE == 0)
+                                        {
+                                            @("-")
+                                        }
+                                        else
+                                        {
+                                            @($"{registro.Articulo.DTO.ToString("n2")} %")
+                                        }
+                                    </div>
+                                    <div class="ns-row">
+                                        Net:
+                                        @if (registro.Articulo.NET == 0)
+                                        {
+                                            @("-")
+                                        }
+                                        else
+                                        {
+                                            @($"{registro.Articulo.NET.ToString("n2")} $")
+                                        }
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="ns-product-actions">
+                                <div class="ns-row ns-row-actions">
+                                    <div class="ns-buy-row">
+                                    </div>
+
+
+                                </div>
+                            </div>
+                            <div class="ns-product-purchase">
+                            </div>
+                        </div>
+                    </div>
+                </ItemContent>
+            </Virtualize>
+        </div>
+    </div>
+</div>
+
+@code {
+    private Virtualize<(Article, int)> ReferenciaVirtualize = new();
+
+    private int _callCount = 0;
+
+    private List<Article> _articles = ArticleGenerator.GenerateRandomArticles(60);
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (ReferenciaVirtualize == null) return;
+
+        await InvokeAsync(async () =>
+            {
+                await Task.Yield(); // asegura que el render acabe
+                await ReferenciaVirtualize.RefreshDataAsync();
+            });
+    }
+
+    private ValueTask<ItemsProviderResult<(Article Articulo, int Index)>> OnCargarArticulosAsync(ItemsProviderRequest peticion)
+    {
+        var items = _articles
+            .OfType<Article>()
+            .Skip(peticion.StartIndex)
+            .Take(peticion.Count)
+            .Select((articulo, i) => (Articulo: articulo, Index: peticion.StartIndex + i))
+            .ToList();
+
+        Console.WriteLine($"{_callCount}: {peticion.StartIndex} {peticion.Count}");
+        _callCount++;
+
+        var total = _articles.Count;
+
+        return new(new ItemsProviderResult<(Article, int)>(items, total));
+    }
+
+    public class Article
+    {
+        public string? REF { get; set; }
+        public string? EAN { get; set; }
+        public string? BRAND { get; set; }
+        public decimal PRICE { get; set; }
+        public decimal DTO { get; set; }
+        public decimal NET { get; set; }
+        public decimal PVP { get; set; }
+    }
+
+    public static class ArticleGenerator
+    {
+        private static readonly Random random = new();
+
+        private static readonly string[] Brands = new[]
+        {
+            "Bosch", "Valeo", "Delphi", "Mahle", "Hella", "SKF", "Brembo", "NGK", "Denso", "Mann-Filter"
+        };
+
+        public static List<Article> GenerateRandomArticles(int count = 10)
+        {
+            var articles = new List<Article>();
+
+            for (int i = 0; i < count; i++)
+            {
+                var price = RandomDecimal(10, 500);
+                var dto = RandomDecimal(0, 30);
+                var net = price - (price * dto / 100);
+                var pvp = net * 1.21m; // +21% IVA
+
+                articles.Add(new Article
+                {
+                    REF = $"REF-{random.Next(10000, 99999)}",
+                    EAN = $"{random.Next(100000000, 999999999)}",
+                    BRAND = Brands[random.Next(Brands.Length)],
+                    PRICE = Math.Round(price, 2),
+                    DTO = Math.Round(dto, 2),
+                    NET = Math.Round(net, 2),
+                    PVP = Math.Round(pvp, 2)
+                });
+            }
+
+            return articles;
+        }
+
+        private static decimal RandomDecimal(decimal min, decimal max)
+        {
+            return (decimal)random.NextDouble() * (max - min) + min;
+        }
+    }
+}
